@@ -1,4 +1,5 @@
 #!/bin/dash
+SCRIPT_DIR="$(pwd)"
 set -e
 echo "Creating bin folder for scripts..."
 mkdir -p ~/bin
