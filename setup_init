@@ -34,3 +34,13 @@ export USER_NAME=$name
 export PATH=\$PATH:~/bin
 export PATH=\$PATH:.
 EOF
+
+echo "Adding multiplexing..."
+mkdir -p ~/.ssh/sockets
+
+cat << EOF > ~/.ssh/config
+Host *.cse.unsw.edu.au
+    ControlMaster auto
+    ControlPath ~/.ssh/sockets/%r@%h-%p
+    ControlPersist 1h
+EOF
