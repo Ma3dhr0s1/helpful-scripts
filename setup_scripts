@@ -1,0 +1,7 @@
+#!/bin/dash
+set -e
+echo "Creating bin folder for scripts..."
+mkdir -p ~/bin
+
+echo "Making symbolic links to scripts..."
+ln -sf $SCRIPT_DIR/scripts/* ~/bin/

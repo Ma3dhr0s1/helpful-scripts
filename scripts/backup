@@ -1,0 +1,16 @@
+#!/bin/dash
+file="$1"
+num=0
+base="$file"
+extension=""
+if [ "${file%.*}" != "$file" ]; then
+    extension=".${file##*.}"
+    base="${file%.*}"
+fi
+
+
+while [ -e "$base$num$extension" ]; do
+    num=$((num + 1))
+done
+cp "$file" "$base$num$extension"
+echo "Backup of '$file' saved as '$base$num$extension'"

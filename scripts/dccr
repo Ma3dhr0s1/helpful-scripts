@@ -1,0 +1,35 @@
+#!/bin/dash
+# There is a bug if only a header file changes, it won't recompile
+c_file="$1"
+if [ $# -lt 1 ]; then
+    echo "Usage: ${0##*/} <c-file> <other-c-files> [runtime-args]" >&2
+    exit 1
+fi
+
+output_file="${c_file%.c}"
+need_to_compile=false
+c_files=""
+args=""
+num=0
+for arg in "$@"; do
+    if [ "${arg##*.}" = 'c' ]; then
+        c_files="$c_files $arg"
+        if [ "$arg" -nt "$output_file" ]; then
+            need_to_compile=true
+        fi
+        num=$((num + 1))
+    else
+        args="$args $arg"
+    fi
+done
+
+if [ ! -e "$output_file" ]; then
+    need_to_compile=true
+fi
+
+if $need_to_compile && dcc $c_files -o "${c_file%.c}"; then
+    "./$output_file" $args <&0
+else
+    exit 1
+fi
+

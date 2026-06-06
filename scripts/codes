@@ -1,0 +1,22 @@
+#!/usr/bin/dash
+if [ $# -lt 1 ]; then
+    echo "Usage: ${0##*/} file [file ...]" >&2
+    exit 1
+fi  
+for arg in "$@"; do
+    if [ -e "$arg" ]; then
+        echo "$arg already exists"
+        continue
+    fi
+
+    extension="${arg##*.}"
+    if [ "$extension" = "py" ]; then
+        echo "#!$(which python3)" > "$arg"
+    elif [ "$extension" = "sh" ]; then
+        echo "#!$(which dash)" > "$arg"
+    else
+        touch "$arg"
+    fi
+    chmod +rx "$arg"
+    code "$arg"
+done

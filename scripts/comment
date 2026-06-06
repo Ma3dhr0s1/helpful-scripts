@@ -1,0 +1,49 @@
+#!/usr/bin/dash
+# // About Me
+# // about_me.c
+# //
+# // This program was written by YOUR-NAME-HERE (zXXXXXXX)
+# // on INSERT-DATE-HERE
+# //
+# // A program to tell us about yourself!
+if [ $# -lt 1 ]; then
+    echo "Usage: ${0##*/} file [file ...]" >&2
+    exit 1
+fi 
+
+for arg in "$@"; do
+    if [ -e "$arg" ]; then
+        echo "$arg already exists"
+        continue
+    fi
+    exercise_name="$(echo "${arg%%.*}" | tr '_' ' ' | sed 's/\b./\u&/g')"
+    user="$(whoami)"
+    date="$(date +%d/%m/%y)"
+    name="$USER_NAME"
+    if [ -z "$name" ]; then
+        name="YOUR-NAME-HERE"
+    fi
+    # echo "$exercise_name"
+    touch "$arg"
+    echo "// $exercise_name" >> "$arg"
+    echo "// $arg" >> "$arg"
+    echo "//" >> "$arg"
+    echo "// This program was written by $name ($user)" >> "$arg"
+    echo "// on $date" >> "$arg"
+    echo "//" >> "$arg"
+    echo "// PROGRAM DESCRIPTION HERE" >> "$arg"
+    # echo << EOF
+    # line1
+    # EOF
+    # extension="${arg##*.}"
+    # if [ "$extension" = "py" ]; then
+    #     echo "#!$(which python3)" > "$arg"
+    # elif [ "$extension" = "sh" ]; then
+    #     echo "#!$(which dash)" > "$arg"
+    # else
+    #     touch "$arg"
+    # fi
+    # chmod +rx "$arg"
+    # code "$arg"
+    code "$arg"
+done
