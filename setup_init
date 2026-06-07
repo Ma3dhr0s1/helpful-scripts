@@ -3,7 +3,13 @@ set -e
 SCRIPT_DIR="$(pwd)"
 
 echo "Making symbolic link to alias file..."
-ln -sf $SCRIPT_DIR/.bash_aliases ~/.bash_aliases
+ln --symbolic --force $SCRIPT_DIR/.bash_aliases ~/.bash_aliases
+
+echo "Making cse-local/ directory..."
+mkdir --parents ~/cse-local/
+
+echo "Making config directory..."
+mkdir --parents ~/.config/
 
 ./setup_scripts
 
@@ -14,7 +20,7 @@ if [ -e ~/.bashrc ]; then
 elif [ -e ~/.zshrc ]; then
     config=".zshrc"
 else
-    echo "No shell config file detected." >&2
+    echo "No shell config file detected. Create file ~/.bashrc for Linux or ~?.zshrc for Mac." >&2
     exit 1
 fi
 zid=''
@@ -38,7 +44,7 @@ fi
 EOF
 
 echo "Adding multiplexing..."
-mkdir -p ~/.ssh/sockets
+mkdir --parents ~/.ssh/sockets
 
 cat << EOF > ~/.ssh/config
 Host *.cse.unsw.edu.au
