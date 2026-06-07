@@ -26,13 +26,15 @@ read -r name
 
 cat << EOF >> ~/$config
 
-if [ -f ~/.bash_aliases ]; then
-    . ~/.bash_aliases
-fi
 export ZID=$zid
 export USER_NAME=$name
 export PATH=\$PATH:~/bin
 export PATH=\$PATH:.
+
+if [ -f ~/.bash_aliases ]; then
+    . ~/.bash_aliases
+fi
+
 EOF
 
 echo "Adding multiplexing..."
