@@ -27,11 +27,11 @@ function cse() {
     else
         # CASE: Arguments - Execute command remotely
         if [ "$PWD" = "$rel" ]; then
-            ssh -qt "$_CSE_HOST" "$@"
+            ssh -qt "$_CSE_HOST" $@
         else
             # Flush mutagen before running code to ensure latest changes are there
             # mutagen sync flush unsw-cse 2>/dev/null
-            ssh -qt "$_CSE_HOST" "cd $(printf "%q" "./$rel") && $(printf "%q " "$@")"
+            ssh -qt "$_CSE_HOST" "cd $(printf "%q" "./$rel") && $(printf "%q " $@)"
         fi
     fi
 }
