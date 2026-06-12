@@ -35,7 +35,8 @@ function cse() {
         fi
     fi
 }
-
+# Quietly nudge Mutagen to connect whenever a new terminal tab opens
+(mutagen sync resume unsw-cse >/dev/null 2>&1 &)
 alias dcc="cse dcc"
 alias give="cse give"
 alias 1511="cse 1511"
