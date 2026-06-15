@@ -35,6 +35,7 @@ cat << EOF >> ~/$config
 export ZID=$zid
 export USER_NAME=$name
 export PATH=\$PATH:~/bin
+export PATH=\$PATH:~/.local/bin
 export PATH=\$PATH:.
 
 if [ -f ~/.bash_aliases ]; then
