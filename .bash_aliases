@@ -1,5 +1,5 @@
 # Your zID
-_SSHFS_ZID=z5682609
+_SSHFS_ZID=$zid
 # Your desired mountpoint for your CSE home directory
 _SSHFS_CSE_MOUNT="$HOME/cse"
 
