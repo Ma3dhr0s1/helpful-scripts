@@ -1,42 +1,53 @@
-# --- UNSW CSE CONFIGURATION ---
-export _SSHFS_CSE_MOUNT="$HOME/cse-local"  # YOUR LOCAL SYNC FOLDER
-export _CSE_HOST="${ZID}@login${ZID: -1}.cse.unsw.edu.au"
+# Your zID
+_SSHFS_ZID=z5682609
+# Your desired mountpoint for your CSE home directory
+_SSHFS_CSE_MOUNT="$HOME/cse"
 
-# 1. Mutagen Controls
-alias csemnt="mutagen sync create --name=unsw-cse \
-    --ignore '/.git' --ignore '/node_modules' --ignore '/.DS_Store' \
-    --scan-mode-alpha=accelerated \
-    ${_SSHFS_CSE_MOUNT} ${_CSE_HOST}:~/"
+# Vanilla, un-optimized mount command (no aggressive caching or altered ciphers)
+alias csemnt="sshfs -o idmap=user,follow_symlinks -C ${_SSHFS_ZID}@login${_SSHFS_ZID: -1}.cse.unsw.edu.au: ${_SSHFS_CSE_MOUNT}"
+# OS-Agnostic Unmount using uname
+if [ "$(uname -s)" = "Darwin" ]; then
+    alias cseumount="umount -f ${_SSHFS_CSE_MOUNT}"
+else
+    alias cseumount="fusermount -u ${_SSHFS_CSE_MOUNT}"
+fi
 
-alias csestatus="mutagen sync monitor unsw-cse"
-alias cseumount="mutagen sync terminate unsw-cse"
-# Add 'rm -rf ~/.ssh/sockets/*' to your reset logic
-alias csereset="mutagen sync terminate unsw-cse; killall -9 sshfs; diskutil unmount force ~/cse; rm -rf ~/.ssh/sockets/*; csemnt"
-# 2. Remote Execution Function (Path-Aware)
 function cse() {
-    # Determine the relative path from your local sync folder
-    local rel=${PWD#${_SSHFS_CSE_MOUNT}}
+    # determine where we are relative to the mountpoint
+    local rel=${PWD##${_SSHFS_CSE_MOUNT}}
 
     if [ -z "$1" ]; then
-        # CASE: No arguments - Start interactive shell on CSE
+        # if we don't have arguments, we give the user a shell on the remote cse machine.
         if [ "$PWD" = "$rel" ]; then
-            ssh -t "$_CSE_HOST"
+            # in the case that we're not in our mountpoint, provide a shell in their home directory.
+            ssh "${_SSHFS_ZID}@login${_SSHFS_ZID: -1}.cse.unsw.edu.au"
         else
-            ssh -t "$_CSE_HOST" "cd $(printf "%q" "./$rel"); exec \$SHELL -l"
+            # if within the mountpoint, cd to the equivalent dir on the remote before providing a shell
+            ssh "${_SSHFS_ZID}@login${_SSHFS_ZID: -1}.cse.unsw.edu.au" -t "cd $(printf "%q" "./$rel"); exec \$SHELL -l"
         fi
     else
-        # CASE: Arguments - Execute command remotely
+        # if we have arguments, we have a command to execute.
         if [ "$PWD" = "$rel" ]; then
-            ssh -qt "$_CSE_HOST" $@
+            # in the case that we're not in our mountpoint, we'll execute in the home directory.
+            ssh -qt "${_SSHFS_ZID}@login${_SSHFS_ZID: -1}.cse.unsw.edu.au" "$@"
         else
-            # Flush mutagen before running code to ensure latest changes are there
-            # mutagen sync flush unsw-cse 2>/dev/null
-            ssh -qt "$_CSE_HOST" "cd $(printf "%q" "./$rel") && $(printf "%q " $@)"
+            # if within the mountpoint, cd to the equivalent dir on the remote before executing
+            ssh "${_SSHFS_ZID}@login${_SSHFS_ZID: -1}.cse.unsw.edu.au" -qt "cd $(printf "%q" "./$rel") && $(printf "%q " "$@")"
         fi
     fi
 }
-# Quietly nudge Mutagen to connect whenever a new terminal tab opens
-(mutagen sync resume unsw-cse >/dev/null 2>&1 &)
+
+# Call 'cseforce' when your Wi-Fi drops or freezes
+function cseforce() {
+    if [ "$(uname -s)" = "Darwin" ]; then
+        diskutil unmount force "${_SSHFS_CSE_MOUNT}" 2>/dev/null || umount -f "${_SSHFS_CSE_MOUNT}" 2>/dev/null
+    else
+        fusermount -uz "${_SSHFS_CSE_MOUNT}" 2>/dev/null || umount -l "${_SSHFS_CSE_MOUNT}" 2>/dev/null
+    fi
+    pkill -9 -f sshfs
+    pkill -9 -f "login.*.cse.unsw.edu.au"
+    echo "⚡ Mount cleared and SSH processes purged."
+}
 alias dcc="cse dcc"
 alias give="cse give"
 alias 1511="cse 1511"

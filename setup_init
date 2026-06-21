@@ -5,8 +5,8 @@ SCRIPT_DIR="$(pwd)"
 echo "Making symbolic link to alias file..."
 ln --symbolic --force $SCRIPT_DIR/.bash_aliases ~/.bash_aliases
 
-echo "Making cse-local/ directory..."
-mkdir --parents ~/cse-local/
+echo "Making cse directory"
+mkdir --parents ~/cse/
 
 echo "Making config directory..."
 mkdir --parents ~/.config/
