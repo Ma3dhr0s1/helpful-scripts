@@ -4,12 +4,12 @@ _SSHFS_ZID=$ZID
 _SSHFS_CSE_MOUNT="$HOME/cse"
 
 # Vanilla, un-optimized mount command (no aggressive caching or altered ciphers)
-alias csemnt="sshfs -o idmap=user,follow_symlinks -C ${_SSHFS_ZID}@login${_SSHFS_ZID: -1}.cse.unsw.edu.au: ${_SSHFS_CSE_MOUNT}"
+alias csemount="sshfs -o idmap=user,follow_symlinks -C ${_SSHFS_ZID}@login${_SSHFS_ZID: -1}.cse.unsw.edu.au: ${_SSHFS_CSE_MOUNT}"
 # OS-Agnostic Unmount using uname
 if [ "$(uname -s)" = "Darwin" ]; then
-    alias cseumount="umount -f ${_SSHFS_CSE_MOUNT}"
+    alias cseunmount="umount -f ${_SSHFS_CSE_MOUNT}"
 else
-    alias cseumount="fusermount -u ${_SSHFS_CSE_MOUNT}"
+    alias cseunmount="fusermount -u ${_SSHFS_CSE_MOUNT}"
 fi
 
 function cse() {
