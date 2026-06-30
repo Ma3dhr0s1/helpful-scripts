@@ -1,4 +1,4 @@
-#!/usr/bin/dash
+#!/bin/dash
 if [ $# -lt 1 ]; then
     echo "Usage: ${0##*/} file [file ...]" >&2
     exit 1
@@ -12,7 +12,7 @@ for arg in "$@"; do
     extension="${arg##*.}"
     if [ "$extension" = "py" ]; then
         echo "#!$(which python3)" > "$arg"
-    elif [ "$extension" = "sh" ]; then
+    elif [ "$extension" = "sh" ] || [ "$extension" = "$arg" ]; then
         echo "#!$(which dash)" > "$arg"
     else
         touch "$arg"

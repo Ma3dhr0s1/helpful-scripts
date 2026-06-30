@@ -11,37 +11,8 @@ mkdir --parents ~/cse/
 echo "Making config directory..."
 mkdir --parents ~/.config/
 
-./setup_scripts
-
-echo "Setting up shell variables..."
-config=""
-if [ -e ~/.bashrc ]; then
-    config=".bashrc"
-elif [ -e ~/.zshrc ]; then
-    config=".zshrc"
-else
-    echo "No shell config file detected. Create file ~/.bashrc for Linux or ~?.zshrc for Mac." >&2
-    exit 1
-fi
-zid=''
-name=''
-echo -n "Enter zid (z1234567): "
-read -r zid
-echo -n "Enter name (ANDREW-SMITH): "
-read -r name
-
-cat << EOF >> ~/$config
-
-export ZID=$zid
-export USER_NAME=$name
-export PATH=\$PATH:~/bin
-export PATH=\$PATH:.
-
-if [ -f ~/.bash_aliases ]; then
-    . ~/.bash_aliases
-fi
-
-EOF
+# Common setup for local and cse machines
+./setup_cse
 
 echo "Adding multiplexing..."
 mkdir --parents ~/.ssh/sockets
