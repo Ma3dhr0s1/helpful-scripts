@@ -2,6 +2,7 @@ My setup instructions:
 1. Look at these instructions on github.
 1. If on Windows, install WSL (and all the packages you want) and add the WSL extension on your vscode.
 1. Install [Homebrew](https://brew.sh/).
+1. Run the command `brew install gromgit/fuse/sshfs-mac`.
 1. Clone this repo into your home directory, cd into it and run `setup_local`.
 1. Reopen your terminal.
 1. Enter csemount into your terminal.
