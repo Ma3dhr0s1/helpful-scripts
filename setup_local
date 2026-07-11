@@ -23,3 +23,8 @@ Host *.cse.unsw.edu.au
     ControlPath ~/.ssh/sockets/%r@%h-%p
     ControlPersist 1h
 EOF
+
+echo "Generating ssh key, leave it in default file..."
+ssh-keygen
+echo "Copying ssh key to machine..."
+ssh-copy-id "$ZID"@login.cse.unsw.edu.au

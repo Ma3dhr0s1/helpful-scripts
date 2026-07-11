@@ -10,7 +10,7 @@ if [ -e ~/.bashrc ]; then
 elif [ -e ~/.zshrc ]; then
     config=".zshrc"
 else
-    echo "No shell config file detected. Create file ~/.bashrc for Linux or ~?.zshrc for Mac." >&2
+    echo "No shell config file detected. Create file ~/.bashrc for Linux or ~/.zshrc for Mac." >&2
     exit 1
 fi
 zid=''
