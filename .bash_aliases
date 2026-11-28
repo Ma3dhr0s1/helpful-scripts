@@ -8,7 +8,7 @@ alias csemount="sshfs -o idmap=user,follow_symlinks -C ${_SSHFS_ZID}@login${_SSH
 # OS-Agnostic Unmount using uname
 case $OSTYPE in
     darwin*)
-        alias cseunmount="fusermount -u ${_SSHFS_CSE_MOUNT}"
+        alias cseunmount="umount -f ${_SSHFS_CSE_MOUNT}"
         # Call 'cseforce' when your Wi-Fi drops or freezes
         function cseforce() {
             diskutil unmount force "${_SSHFS_CSE_MOUNT}" 2>/dev/null || umount -f "${_SSHFS_CSE_MOUNT}" 2>/dev/null
@@ -20,7 +20,8 @@ case $OSTYPE in
         alias builtins=man zshbuiltins
         ;;
     linux*)
-        alias cseunmount="umount -f ${_SSHFS_CSE_MOUNT}"
+        alias cseunmount="fusermount -u ${_SSHFS_CSE_MOUNT}"
+
         function cseforce() {
             fusermount -uz "${_SSHFS_CSE_MOUNT}" 2>/dev/null || umount -l "${_SSHFS_CSE_MOUNT}" 2>/dev/null
             pkill -9 -f sshfs
