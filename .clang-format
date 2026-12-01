@@ -11,7 +11,11 @@ IndentAccessModifiers: false
 ColumnLimit: 100
 
 BreakBeforeBraces: Attach
+InsertBraces: true
 PointerAlignment: Right
 ReferenceAlignment: Right
-
+AllowShortFunctionsOnASingleLine: None
 IndentPPDirectives: AfterHash
+
+BreakConstructorInitializers: BeforeColon
+PackConstructorInitializers: BinPack
