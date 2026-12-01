@@ -1,0 +1,14 @@
+CompileFlags:
+  Add:
+    - -Wall
+    - -Wextra
+    - -Wpedantic
+
+Diagnostics:
+  UnusedIncludes: Strict
+
+Completion:
+  AllScopes: true
+
+InlayHints:
+  Enabled: true

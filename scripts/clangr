@@ -1,0 +1,38 @@
+#!/bin/dash
+source_file="$1"
+if [ $# -lt 1 ]; then
+    echo "Usage: ${0##*/} <source-file> <other-source-files> [runtime-args]" >&2
+    exit 1
+fi
+
+
+if [ "${source_file##*.}" = 'c' ]; then
+    compiler=clang
+    flags="-std=c23" 
+else
+    compiler=clang++
+    flags="-std=c++23" 
+
+fi
+
+output_file="${source_file%.c*}"
+source_files=""
+args=""
+num=0
+for arg in "$@"; do
+    if [ "${arg##*.}" = 'c' -o "${arg##*.}" = 'cpp' ]; then
+        source_files="$source_files $arg"
+        num=$((num + 1))
+    else
+        args="$args $arg"
+    fi
+done
+
+flags="$flags -Wall -Wextra -Wpedantic -Wconversion -Wshadow -g -O0"
+
+if "$compiler" $flags $source_files -o "$output_file"; then
+    "./$output_file" $args <&0
+else
+    exit 1
+fi
+

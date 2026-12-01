@@ -13,3 +13,5 @@ My setup instructions:
 
 Run `setup_scripts` periodically to receive my new scripts!
 
+~/.clang-format
+~/.config/clangd/config.yaml
